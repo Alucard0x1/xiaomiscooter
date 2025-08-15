@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Electric Scooter 4 Pro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            color: #000;
+            background: #000;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ff6900;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            background: #ff6900;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #ff7a1a;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            margin-top: 60px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero .subtitle {
+            font-size: 24px;
+            font-weight: 300;
+            opacity: 0.9;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            width: 100%;
+            background: #000;
+            border-top: 1px solid #222;
+            padding: 40px 0;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .stat {
+            text-align: center;
+            color: #fff;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Full Width Sections */
+        .section {
+            width: 100%;
+            position: relative;
+        }
+
+        .section-white {
+            background: #fff;
+            color: #000;
+        }
+
+        .section-black {
+            background: #000;
+            color: #fff;
+        }
+
+        .section-gray {
+            background: #f5f5f5;
+            color: #000;
+        }
+
+        /* Content Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .container-full {
+            width: 100%;
+            padding: 0;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Special case for performance section */
+        .performance-section .section-header {
+            margin-bottom: 0;
+        }
+
+        /* Full Width Image */
+        .full-width-image {
+            width: 100%;
+            display: block;
+        }
+
+        .full-width-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            align-items: center;
+        }
+
+        .two-column.reverse {
+            direction: rtl;
+        }
+
+        .two-column.reverse > * {
+            direction: ltr;
+        }
+
+        .column-content {
+            padding: 80px;
+        }
+
+        .column-content h3 {
+            font-size: 36px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .column-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            opacity: 0.7;
+        }
+
+        .column-image {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .column-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Speed Modes */
+        .speed-modes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .speed-mode {
+            text-align: center;
+            padding: 40px;
+            background: #f8f8f8;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .speed-mode:hover {
+            transform: translateY(-5px);
+        }
+
+        .speed-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+        }
+
+        .speed-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .speed-mode h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .speed-value {
+            font-size: 24px;
+            font-weight: 500;
+            color: #ff6900;
+        }
+
+        /* Features Icons */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .feature-item h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            font-size: 14px;
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        /* App Features */
+        .app-features {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .app-feature {
+            text-align: center;
+        }
+
+        .app-feature img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+        }
+
+        .app-feature p {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Specs Table */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .spec-category {
+            background: #f8f8f8;
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .spec-category h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .spec-value {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            padding-bottom: 75%;
+            overflow: hidden;
+            background: #f5f5f5;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 60px 40px 40px;
+            text-align: center;
+        }
+
+        .footer-disclaimer {
+            font-size: 12px;
+            opacity: 0.5;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .subtitle {
+                font-size: 18px;
+            }
+
+            .stats-container {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+
+            .stat {
+                flex: 0 0 45%;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .column-content {
+                padding: 40px;
+            }
+
+            .speed-modes {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .container {
+                padding: 60px 20px;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <img src="images/xiaomi-logo.svg" alt="Xiaomi" class="logo">
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#hero">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#specs">Specs</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#buy" class="nav-btn">Buy Now</a></li>
+        </ul>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="images/scooter-02-59eb9d76.jpg" alt="Mi Electric Scooter 4 Pro">
+        </div>
+        <div class="hero-content">
+            <h1>Mi Electric Scooter 4 Pro</h1>
+            <p class="subtitle">Ride with power, go in comfort</p>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="stats-container">
+            <div class="stat fade-in">
+                <span class="stat-value">55km</span>
+                <span class="stat-label">Super long range</span>
+            </div>
+            <div class="stat fade-in">
+                <span class="stat-value">25km/h</span>
+                <span class="stat-label">Max. speed</span>
+            </div>
+            <div class="stat fade-in">
+                <span class="stat-value">700W</span>
+                <span class="stat-label">Max. power</span>
+            </div>
+            <div class="stat fade-in">
+                <span class="stat-value">20%</span>
+                <span class="stat-label">Incline climb</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nine Performance Upgrades -->
+    <section class="section section-white performance-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Nine performance upgrades for a whole new experience</h2>
+                <p>Classic design with more powerful performance, for a more comfortable ride.</p>
+            </div>
+        </div>
+        <div class="full-width-image fade-in">
+            <img src="images/scooter-03-31bb745b.jpg" alt="Performance Upgrades">
+        </div>
+    </section>
+
+    <!-- All-around upgraded size -->
+    <section class="section section-white" id="features">
+        <div class="two-column">
+            <div class="column-content fade-in">
+                <h3>All-around upgraded size<br>A more comfortable riding experience</h3>
+                <p>Xiaomi Electric Scooter 4 Pro is now bigger in every dimension. It is 60 mm taller, 68mm longer, 54mm wider for the handlebar, and 19mm wider for the deck.</p>
+            </div>
+            <div class="column-image fade-in">
+                <img src="images/scooter-04-4fb96ef2.jpg" alt="Upgraded Size">
+            </div>
+        </div>
+    </section>
+
+    <!-- Easy folding design -->
+    <section class="section section-gray">
+        <div class="two-column reverse">
+            <div class="column-content fade-in">
+                <h3>Easy folding design<br>for easier storage</h3>
+                <p>Xiaomi Electric Scooter 4 Pro adopted the incredibly strong aerospace grade aluminum alloy material for the frame, making the scooter extremely durable and lightweight.</p>
+            </div>
+            <div class="column-image fade-in">
+                <img src="images/scooter-05-dd5702b5.jpg" alt="Folding Design">
+            </div>
+        </div>
+    </section>
+
+    <!-- Power for the Pros -->
+    <section class="section section-black">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Power for the Pros</h2>
+                <p>Enjoy the speed gushing out</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h4>700W</h4>
+                    <p>Max. power</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🏔️</div>
+                    <h4>20%</h4>
+                    <p>Incline climb</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🚀</div>
+                    <h4>25 km/h</h4>
+                    <p>Max. speed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DuraGel Tire -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Xiaomi DuraGel Tire</h2>
+                <p style="font-size: 24px; margin-top: 10px;">10" | Tubeless | Self-sealing</p>
+                <p>Upgraded to the all-new Xiaomi DuraGel Tire, which uses tubeless structure and self-sealing gel, so that you don't have to worry about tire punctures.</p>
+            </div>
+        </div>
+        <div class="full-width-image fade-in">
+            <img src="images/scooter-10-c927b34d.jpg" alt="DuraGel Tire">
+        </div>
+    </section>
+
+    <!-- Three speed modes -->
+    <section class="section section-gray">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Three speed modes</h2>
+                <p>Faster or further, it's up to you<br>Double tap the power button to switch the speed mode</p>
+            </div>
+            <div class="speed-modes fade-in">
+                <div class="speed-mode">
+                    <div class="speed-icon">
+                        <img src="images/icon-06.png" alt="Pedestrian Mode">
+                    </div>
+                    <h4>Pedestrian Mode</h4>
+                    <span class="speed-value">0-6 km/h</span>
+                </div>
+                <div class="speed-mode">
+                    <div class="speed-icon">
+                        <img src="images/icon-07.png" alt="Standard Mode">
+                    </div>
+                    <h4>Standard Mode</h4>
+                    <span class="speed-value">0-20 km/h</span>
+                </div>
+                <div class="speed-mode">
+                    <div class="speed-icon">
+                        <img src="images/icon-08.png" alt="Sport Mode">
+                    </div>
+                    <h4>Sport Mode</h4>
+                    <span class="speed-value">0-25 km/h</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Go the extra mile -->
+    <section class="section section-black">
+        <div class="two-column">
+            <div class="column-image fade-in">
+                <img src="images/scooter-feature-09.jpg" alt="Battery">
+            </div>
+            <div class="column-content fade-in">
+                <h3>Go the extra mile with the pro battery</h3>
+                <p>Equipped with the powerful battery with the ultra-large capacity of 446Wh, Xiaomi Electric Scooter 4 Pro will take you as far as 55km with one charge.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Magnetic charging -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Ultra convenient magnetic charging port and lid</h2>
+                <p>Plugging in to charge has never been easier. The charging port has been magnetized so it will clip in by itself.</p>
+            </div>
+        </div>
+        <div class="full-width-image fade-in">
+            <img src="images/scooter-11-baffdd29.jpg" alt="Magnetic Charging">
+        </div>
+    </section>
+
+    <!-- Energy recovery -->
+    <section class="section section-gray">
+        <div class="two-column">
+            <div class="column-content fade-in">
+                <h3>Car-level energy recovery system</h3>
+                <p>The kinetic energy recovery system (KERS) has been fully upgraded, and the energy conversion efficiency has been further improved. It can recover the kinetic energy of each braking and non-powered coasting.</p>
+            </div>
+            <div class="column-image fade-in">
+                <img src="images/scooter-12-4df8d2ce.jpg" alt="Energy Recovery">
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="section section-white">
+        <div class="two-column reverse">
+            <div class="column-content fade-in">
+                <h3>Multifunctional dashboard</h3>
+                <p>Real-time display of 8 kinds of data: speed, speed mode, power, lock status and other driving information. The layout has been optimized so that it's more intuitive to view.</p>
+            </div>
+            <div class="column-image fade-in">
+                <img src="images/scooter-13-bcf831db.jpg" alt="Dashboard">
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Safety Features -->
+    <section class="section section-black">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Advanced Safety Features</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>Double-braking System</h4>
+                    <p>E-ABS + 130mm disc brake</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">💡</div>
+                    <h4>2.5W Ultra-bright Headlight</h4>
+                    <p>No dazzle design</p>
+                </div>
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🔋</div>
+                    <h4>5th Gen Smart BMS</h4>
+                    <p>Six protections for safety</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Xiaomi Home App -->
+    <section class="section section-white">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Xiaomi Home App</h2>
+                <p>Your smart driving manager</p>
+            </div>
+            <div class="app-features fade-in">
+                <div class="app-feature">
+                    <img src="images/icon-19.png" alt="Vehicle Status">
+                    <p>Vehicle status</p>
+                </div>
+                <div class="app-feature">
+                    <img src="images/icon-20.png" alt="Motor Lock">
+                    <p>Motor lock</p>
+                </div>
+                <div class="app-feature">
+                    <img src="images/icon-21.png" alt="Energy Recovery">
+                    <p>Energy recovery</p>
+                </div>
+                <div class="app-feature">
+                    <img src="images/icon-22.png" alt="Firmware">
+                    <p>Firmware upgrades</p>
+                </div>
+                <div class="app-feature">
+                    <img src="images/icon-23.png" alt="Bluetooth">
+                    <p>Bluetooth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specifications -->
+    <section class="section section-gray" id="specs">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Technical Specifications</h2>
+            </div>
+            <div class="specs-grid fade-in">
+                <div class="spec-category">
+                    <h3>General</h3>
+                    <div class="spec-row">
+                        <span class="spec-label">Brand</span>
+                        <span class="spec-value">Xiaomi</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Model</span>
+                        <span class="spec-value">Electric Scooter 4 Pro</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Weight</span>
+                        <span class="spec-value">19.5 kg</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Max Load</span>
+                        <span class="spec-value">100 kg</span>
+                    </div>
+                </div>
+                <div class="spec-category">
+                    <h3>Performance</h3>
+                    <div class="spec-row">
+                        <span class="spec-label">Max Speed</span>
+                        <span class="spec-value">25 km/h</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Range</span>
+                        <span class="spec-value">55 km</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Max Power</span>
+                        <span class="spec-value">700W</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Max Incline</span>
+                        <span class="spec-value">20%</span>
+                    </div>
+                </div>
+                <div class="spec-category">
+                    <h3>Battery & Charging</h3>
+                    <div class="spec-row">
+                        <span class="spec-label">Battery Capacity</span>
+                        <span class="spec-value">446Wh</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Charging Time</span>
+                        <span class="spec-value">~8.5 hours</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Voltage</span>
+                        <span class="spec-value">36V</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Battery Type</span>
+                        <span class="spec-value">Lithium-ion</span>
+                    </div>
+                </div>
+                <div class="spec-category">
+                    <h3>Design</h3>
+                    <div class="spec-row">
+                        <span class="spec-label">Frame Material</span>
+                        <span class="spec-value">Aerospace-grade Aluminum</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Tire Type</span>
+                        <span class="spec-value">10" DuraGel Tubeless</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">Brake Type</span>
+                        <span class="spec-value">E-ABS + Disc Brake</span>
+                    </div>
+                    <div class="spec-row">
+                        <span class="spec-label">IP Rating</span>
+                        <span class="spec-value">IP54</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section section-white" id="gallery">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Gallery</h2>
+                <p>Experience the Xiaomi Electric Scooter 4 Pro from every angle</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="images/scooter-25-8796edf9.jpg" alt="Gallery 1">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="images/scooter-26-fda8296e.jpg" alt="Gallery 2">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="images/scooter-27-30277ff9.jpg" alt="Gallery 3">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="images/scooter-14-6c0d3c1e.jpg" alt="Gallery 4">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="images/scooter-18-92e9c508.jpg" alt="Gallery 5">
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="images/scooter-feature-24.jpg" alt="Gallery 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-disclaimer">
+            * 55km travel range test condition: battery fully charged and a vehicle load of 75kg, with the scooter moving at a constant speed at 60% of the max speed on a flat road. * 25km/h max speed: tested with 50% or more battery. * Maximum speed may vary by country depending on local regulations. * 20% incline climbing ability test condition: 70% or more battery and a vehicle load of 75kg. * All data were obtained from Ninebot labs. Actual results may vary.
+        </div>
+    </footer>
+
+    <script>
+        // Remove any horizontal scroll
+        document.documentElement.style.overflowX = 'hidden';
+        document.body.style.overflowX = 'hidden';
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('active');
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

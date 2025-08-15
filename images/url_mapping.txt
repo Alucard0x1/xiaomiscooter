@@ -1,0 +1,84 @@
+URL to Filename Mapping
+==================================================
+
+https://i02.appmifile.com/mi-com-product/images/logo/logo-white.svg
+  → xiaomi-logo.svg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/59eb9d76eab18d889498033943533535.jpg
+  → scooter-02-59eb9d76.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/31bb745b2bd49855d8fc497164738c2e.jpg
+  → scooter-03-31bb745b.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/4fb96ef23fe20cbb37e08e06aa0bcdb9.jpg
+  → scooter-04-4fb96ef2.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/dd5702b5522034940003a28d70bf21dd.jpg
+  → scooter-05-dd5702b5.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/5ab2680647988b514f2ea77de208f956.png
+  → icon-06.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/3a0e0c079cf9f479e22e501e6873b6b4.png
+  → icon-07.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/082a92fa94514a83ae02d7b8f2d0aae1.png
+  → icon-08.png
+
+https://i02.appmifile.com/721_operator_sg/20/06/2022/d17517878aa08d6d8e25b272adbc257f.jpg
+  → scooter-feature-09.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/c927b34d68d0695ab5cbaafb87d6c05c.jpg
+  → scooter-10-c927b34d.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/baffdd29e89fe1a5e7493ae31bc36045.jpg
+  → scooter-11-baffdd29.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/4df8d2ce0fb91a3343b27fba2748ed1a.jpg
+  → scooter-12-4df8d2ce.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/bcf831dbdad8d88fcbbace05cac8667d.jpg
+  → scooter-13-bcf831db.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/6c0d3c1e8ad3ac158479d979756fb7b2.jpg
+  → scooter-14-6c0d3c1e.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/db9dd68100b60ec7e0eab1db86c213ff.png
+  → icon-15.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/095f14e339c0cd97222f9b36f9f23a3b.png
+  → icon-16.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/0dc8996afceb5356223ff796196f0ac5.jpg
+  → scooter-17-0dc8996a.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/92e9c508ced10f2ad0dbc36fd9cdaf45.jpg
+  → scooter-18-92e9c508.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/7961c9af585d41fd43cb0dcea75d2c11.png
+  → icon-19.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/64b45f42aa081c73d5bcf5dedc78d654.png
+  → icon-20.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/c90f307cbf68e79fb978c7ddc56d646c.png
+  → icon-21.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/80f23b3e32e58011f325becfb5918749.png
+  → icon-22.png
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/db3c3c1364895503373bb07764ab5b27.png
+  → icon-23.png
+
+https://i02.appmifile.com/809_operator_sg/07/12/2022/bd0b6f45028d37dc66bc7c6fea4d5559.jpg
+  → scooter-feature-24.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/8796edf9c19bb0f7e93abcc473106c0b.jpg
+  → scooter-25-8796edf9.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/fda8296ec2c550e7dc254bba9eb207d3.jpg
+  → scooter-26-fda8296e.jpg
+
+https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-scooter-4-pro/30277ff96c8ef7579630189f15c20d84.jpg
+  → scooter-27-30277ff9.jpg
+
